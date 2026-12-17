@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>تجربة زر الاستماع - حلبة طويق</title><style>body{background:#1f1f23;color:#e8e8e8;font-family:-apple-system,Segoe UI,Tahoma,sans-serif;padding:24px;line-height:1.8}</style></head><body><h3>تجربة زر "استمع للمقالة"</h3><p>اضغط مرة للتشغيل، ومرة للإيقاف، واضغط مطولاً لفتح شريط التحكم.</p><div class="tw-listen"><div class="tw-au" data-src="https://ahmadalbashrawi-beep.github.io/tuwaiqs-audio/top5-ufc-gate.mp3">
+<button type="button" class="tw-au-btn" aria-label="استمع للمقالة" title="اضغط للتشغيل أو الإيقاف، واضغط مطوّلاً للتقديم والترجيع"><span class="tw-au-ic"><svg class="tw-au-pl" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="tw-au-ps" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span><span class="tw-au-t"><b>استمع للمقالة</b><span class="tw-au-sub">2:34 دقيقة · صوت مولّد بالذكاء الاصطناعي</span></span><span class="tw-au-bar"><i></i></span></button>
+<div class="tw-au-panel"><button type="button" class="tw-au-back" aria-label="رجوع 10 ثوانٍ">‎-10‎</button><span class="tw-au-time tw-au-cur">0:00</span><input class="tw-au-seek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل"/><span class="tw-au-time tw-au-dur">2:34</span><button type="button" class="tw-au-fwd" aria-label="تقديم 10 ثوانٍ">‎+10‎</button></div>
+</div>
+<script>
+(function(){
+if(!document.getElementById('tw-au-css')){var st=document.createElement('style');st.id='tw-au-css';st.textContent=".tw-au{margin:22px 0;direction:rtl}.tw-au-btn{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#26262b,#1b1b1f);border:1px solid rgba(245,197,66,.55);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .15s}.tw-au-btn:hover{border-color:#f5c542;box-shadow:0 6px 18px rgba(245,197,66,.18)}.tw-au-btn:active{transform:scale(.98)}.tw-au-ic{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f5c542,#c9971c);display:flex;align-items:center;justify-content:center;flex:0 0 38px}.tw-au-ic svg{width:16px;height:16px;fill:#1a1a1a}.tw-au-ic .tw-au-ps{display:none}.tw-au.is-playing .tw-au-ic .tw-au-pl{display:none}.tw-au.is-playing .tw-au-ic .tw-au-ps{display:block}.tw-au-t{display:flex;flex-direction:column;line-height:1.35;text-align:right}.tw-au-t b{color:#f2f2f2;font-size:15px}.tw-au-t span{color:#a9a9b0;font-size:12px}.tw-au-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:transparent}.tw-au-bar i{display:block;height:100%;width:0;background:#f5c542;margin-right:auto;margin-left:0}.tw-au-panel{direction:ltr;display:none;align-items:center;gap:10px;margin-top:10px;max-width:420px;padding:8px 14px;border-radius:999px;background:#1b1b1f;border:1px solid rgba(245,197,66,.3)}.tw-au.is-open .tw-au-panel{display:flex}.tw-au-panel button{background:none;border:0;color:#f5c542;font-size:12px;font-weight:bold;cursor:pointer;padding:2px 4px;font-family:inherit}.tw-au-time{color:#a9a9b0;font-size:12px;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}.tw-au-seek{flex:1;direction:ltr;accent-color:#f5c542;height:4px;cursor:pointer}";document.head.appendChild(st);}
+var roots=document.querySelectorAll('.tw-au[data-src]:not([data-ready])');
+for(var k=0;k<roots.length;k++)(function(root){
+root.setAttribute('data-ready','1');
+var a=new Audio(); a.preload='none'; a.src=root.getAttribute('data-src');
+var btn=root.querySelector('.tw-au-btn'),sub=root.querySelector('.tw-au-sub'),bar=root.querySelector('.tw-au-bar i'),seek=root.querySelector('.tw-au-seek'),cur=root.querySelector('.tw-au-cur'),dur=root.querySelector('.tw-au-dur');
+var idle=sub.textContent,timer=null,longed=false,drag=false;
+function f(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function upd(){var d=a.duration||0,t=a.currentTime||0;if(d){bar.style.width=(t/d*100)+'%';if(!drag)seek.value=Math.round(t/d*1000);dur.textContent=f(d)}cur.textContent=f(t);if(root.classList.contains('is-playing')||t>0)sub.textContent=f(t)+' / '+f(d||154)+' · اضغط مطوّلاً للتحكم'}
+function toggle(){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else a.pause()}
+a.addEventListener('play',function(){root.classList.add('is-playing');upd()});
+a.addEventListener('pause',function(){root.classList.remove('is-playing')});
+a.addEventListener('timeupdate',upd);a.addEventListener('loadedmetadata',upd);
+a.addEventListener('ended',function(){root.classList.remove('is-playing');a.currentTime=0;bar.style.width='0';sub.textContent=idle});
+function start(e){longed=false;clearTimeout(timer);timer=setTimeout(function(){longed=true;root.classList.toggle('is-open');if(navigator.vibrate)navigator.vibrate(15)},550)}
+function end(){clearTimeout(timer)}
+btn.addEventListener('pointerdown',start);btn.addEventListener('pointerup',end);btn.addEventListener('pointerleave',end);btn.addEventListener('pointercancel',end);
+btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+btn.addEventListener('click',function(e){e.preventDefault();if(longed){longed=false;return}toggle()});
+seek.addEventListener('input',function(){drag=true;var d=a.duration||154;cur.textContent=f(seek.value/1000*d)});
+seek.addEventListener('change',function(){var d=a.duration;if(d){a.currentTime=seek.value/1000*d}drag=false;upd()});
+root.querySelector('.tw-au-back').addEventListener('click',function(){a.currentTime=Math.max(0,a.currentTime-10);upd()});
+root.querySelector('.tw-au-fwd').addEventListener('click',function(){a.currentTime=Math.min(a.duration||0,a.currentTime+10);upd()});
+})(roots[k]);
+})();
+</script></div></body></html>
